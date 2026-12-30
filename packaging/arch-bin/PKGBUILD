@@ -1,0 +1,24 @@
+# Maintainer: nextbtop <https://github.com/nextbtop>
+pkgname=linssid-ng-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Modern Qt6 Wi-Fi 2.4/5/6 GHz spectrum and channel analyzer for Linux (pre-built binary)'
+arch=('x86_64')
+url='https://github.com/nextbtop/linssid-ng'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-svg' 'libnl' 'hicolor-icon-theme')
+optdepends=(
+    'networkmanager: zero-root Wi-Fi scan triggering over D-Bus'
+    'iwd: zero-root Wi-Fi scan triggering over D-Bus'
+    'polkit: fast active scanning via privileged scan helper'
+)
+provides=('linssid-ng')
+conflicts=('linssid-ng')
+options=('!strip' '!debug')
+source=("${url}/releases/download/v${pkgver}/linssid-ng-${pkgver}-1-x86_64.pkg.tar.zst")
+# Run `updpkgsums` after publishing the matching GitHub Release tag.
+sha256sums=('SKIP')
+
+package() {
+    cp -a --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"
+}

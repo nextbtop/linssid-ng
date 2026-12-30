@@ -40,7 +40,19 @@ chmod +x LinSSID-NG-1.0.0-x86_64.AppImage
 
 *(Note: AppImages run completely unprivileged using `nl80211 GET_SCAN` + NetworkManager/`iwd` D-Bus; install the native package if you also want the optional Polkit fast-scan helper.)*
 
-### Arch Linux / CachyOS (`PKGBUILD`)
+### Arch Linux / CachyOS
+
+#### Pre-built native package (recommended — zero compiling)
+
+Starting with the next tagged release, download `linssid-ng-<version>-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
+
+```bash
+sudo pacman -U linssid-ng-<version>-1-x86_64.pkg.tar.zst
+```
+
+This installs the native binary, desktop menu entry, icon, and optional **Fast Active (Polkit)** helper directly. An AUR-ready `linssid-ng-bin` recipe is also maintained in [packaging/arch-bin/PKGBUILD](packaging/arch-bin/PKGBUILD).
+
+#### Build from source (`PKGBUILD`)
 
 ```bash
 cd packaging/arch
