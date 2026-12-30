@@ -67,6 +67,17 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="1.0.1" date="2026-12-30">
+      <description>
+        <p>UI polish and native Arch Linux release packaging.</p>
+        <ul>
+          <li>Fixed escaped Radio &amp; PHY group box title in the AP Inspector</li>
+          <li>Widened default Vendor column to 195 px and tidied replay filename status bar</li>
+          <li>Added pre-built native Arch Linux .pkg.tar.zst package to GitHub Releases and AUR-ready linssid-ng-bin PKGBUILD</li>
+          <li>Added light-theme main window and AP Inspector screenshots to README and AppStream metadata</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-30">
       <description>
         <p>Initial v1.0.0 release of LinSSID-NG.</p>

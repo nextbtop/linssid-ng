@@ -15,7 +15,8 @@ class TestAppInfo : public QObject {
 
     void helpersReturnExpectedStrings() {
         QCOMPARE(linssid_ng::appDisplayTitle(), QStringLiteral("LinSSID-NG"));
-        QCOMPARE(linssid_ng::appVersionString(), QStringLiteral("1.0.0"));
+        QCOMPARE(linssid_ng::appVersionString(), QString::fromLatin1(linssid_ng::kAppVersion));
+        QCOMPARE(linssid_ng::appVersionString().count(u'.'), 2);
 
         const QString summary = linssid_ng::buildSummary();
         QVERIFY(summary.contains(QStringLiteral("LinSSID-NG")));

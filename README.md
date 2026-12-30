@@ -8,7 +8,7 @@
 
 **LinSSID-NG** is a modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux — a spiritual successor inspired by Warren Severin's original **LinSSID** and **`chunmeng/linssid-ex`**, built from scratch without legacy Qt5, Qwt, or Boost dependencies.
 
-- **Version:** `1.0.0`
+- **Version:** `1.0.1`
 - **License:** `GPL-3.0-or-later`
 - **Repository:** https://github.com/nextbtop/linssid-ng
 
@@ -31,11 +31,11 @@ Click any access point in the table or on a spectrum graph (or press `Ctrl+I`) t
 
 ### Portable AppImage (Linux x86_64)
 
-Download `LinSSID-NG-1.0.0-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
+Download `LinSSID-NG-1.0.1-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
 
 ```bash
-chmod +x LinSSID-NG-1.0.0-x86_64.AppImage
-./LinSSID-NG-1.0.0-x86_64.AppImage
+chmod +x LinSSID-NG-1.0.1-x86_64.AppImage
+./LinSSID-NG-1.0.1-x86_64.AppImage
 ```
 
 *(Note: AppImages run completely unprivileged using `nl80211 GET_SCAN` + NetworkManager/`iwd` D-Bus; install the native package if you also want the optional Polkit fast-scan helper.)*
@@ -44,10 +44,10 @@ chmod +x LinSSID-NG-1.0.0-x86_64.AppImage
 
 #### Pre-built native package (recommended — zero compiling)
 
-Starting with the next tagged release, download `linssid-ng-<version>-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
+Download `linssid-ng-1.0.1-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
 
 ```bash
-sudo pacman -U linssid-ng-<version>-1-x86_64.pkg.tar.zst
+sudo pacman -U linssid-ng-1.0.1-1-x86_64.pkg.tar.zst
 ```
 
 This installs the native binary, desktop menu entry, icon, and optional **Fast Active (Polkit)** helper directly. An AUR-ready `linssid-ng-bin` recipe is also maintained in [packaging/arch-bin/PKGBUILD](packaging/arch-bin/PKGBUILD).
