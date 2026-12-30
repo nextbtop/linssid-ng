@@ -1,5 +1,11 @@
 # LinSSID-NG
 
+> A modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux.
+
+![LinSSID-NG Dark Theme Screenshot](docs/screenshots/linssid-ng-dark.png)
+
+## About
+
 **LinSSID-NG** is a modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux — a spiritual successor inspired by Warren Severin's original **LinSSID** and **`chunmeng/linssid-ex`**, built from scratch without legacy Qt5, Qwt, or Boost dependencies.
 
 - **Version:** `1.0.0`

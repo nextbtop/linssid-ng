@@ -53,6 +53,13 @@
     <keyword>6ghz</keyword>
   </keywords>
 
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main window in dark theme showing tri-band access points and spectrum overlap graph</caption>
+      <image>https://raw.githubusercontent.com/nextbtop/linssid-ng/main/docs/screenshots/linssid-ng-dark.png</image>
+    </screenshot>
+  </screenshots>
+
   <content_rating type="oars-1.1" />
 
   <releases>
