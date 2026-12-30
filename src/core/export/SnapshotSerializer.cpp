@@ -93,6 +93,18 @@ QJsonObject snapshotToJson(const ScanSnapshot& snapshot, QHash<QString, QString>
         obj.insert(QStringLiteral("seenMsAgo"), static_cast<qint64>(ap.seenMsAgo));
         obj.insert(QStringLiteral("connected"), ap.connected);
         obj.insert(QStringLiteral("vendor"), ap.vendor);
+        if (!ap.routerModel.isEmpty()) {
+            obj.insert(QStringLiteral("routerModel"), ap.routerModel);
+        }
+        if (!ap.routerName.isEmpty()) {
+            obj.insert(QStringLiteral("routerName"), ap.routerName);
+        }
+        if (!ap.wpsManufacturer.isEmpty()) {
+            obj.insert(QStringLiteral("wpsManufacturer"), ap.wpsManufacturer);
+        }
+        if (!ap.wpsModelNumber.isEmpty()) {
+            obj.insert(QStringLiteral("wpsModelNumber"), ap.wpsModelNumber);
+        }
         obj.insert(QStringLiteral("countryCode"), ap.countryCode);
         obj.insert(QStringLiteral("spatialStreams"), ap.spatialStreams);
         obj.insert(QStringLiteral("maxPhyRateMbps"), ap.maxPhyRateMbps);
@@ -209,6 +221,10 @@ std::optional<ScanSnapshot> snapshotFromJson(const QJsonObject& obj, const OuiDa
             if (ap.vendor.isEmpty() && ouiDb != nullptr) {
                 ap.vendor = ouiDb->lookup(ap.bssid);
             }
+            ap.routerModel = apObj.value(QStringLiteral("routerModel")).toString();
+            ap.routerName = apObj.value(QStringLiteral("routerName")).toString();
+            ap.wpsManufacturer = apObj.value(QStringLiteral("wpsManufacturer")).toString();
+            ap.wpsModelNumber = apObj.value(QStringLiteral("wpsModelNumber")).toString();
             ap.countryCode = apObj.value(QStringLiteral("countryCode")).toString();
             ap.security.privacyBit = (ap.capabilityInfo & 0x0010U) != 0U;
 
@@ -331,8 +347,8 @@ QString snapshotToCsv(const ScanSnapshot& snapshot) {
     QStringList lines;
     lines.reserve(static_cast<qsizetype>(snapshot.accessPoints.size()) + 1);
     lines.append(QStringLiteral(
-        "SSID,BSSID,Vendor,Signal_dBm,Band,Channel,Width_MHz,Frequency_MHz,Standard,Security,"
-        "BSS_Load_Pct,Stations,Max_Rate_Mbps,Country,Connected"));
+        "SSID,BSSID,Vendor,Router_Model,Router_Name,Signal_dBm,Band,Channel,Width_MHz,"
+        "Frequency_MHz,Standard,Security,BSS_Load_Pct,Stations,Max_Rate_Mbps,Country,Connected"));
 
     for (const AccessPoint& ap : snapshot.accessPoints) {
         const QString loadPct =
@@ -348,6 +364,8 @@ QString snapshotToCsv(const ScanSnapshot& snapshot) {
             escapeCsvField(ap.displaySsid()),
             escapeCsvField(ap.bssid),
             escapeCsvField(ap.vendor),
+            escapeCsvField(ap.routerModel),
+            escapeCsvField(ap.routerName),
             QString::number(ap.signalDbm, 'f', 1),
             escapeCsvField(bandToString(ap.band)),
             QString::number(ap.channel),

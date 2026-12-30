@@ -26,6 +26,8 @@ class InspectorDrawer : public QWidget {
 
     [[nodiscard]] QLabel* ssidLabel() const noexcept;
     [[nodiscard]] QLabel* bssidLabel() const noexcept;
+    [[nodiscard]] QLabel* routerModelLabel() const noexcept;
+    [[nodiscard]] QLabel* routerNameLabel() const noexcept;
     [[nodiscard]] QTreeWidget* rawIeTree() const noexcept;
     [[nodiscard]] QLabel* standardValueLabel() const noexcept;
     [[nodiscard]] QLabel* channelWidthValueLabel() const noexcept;
@@ -43,6 +45,8 @@ class InspectorDrawer : public QWidget {
     QLabel* m_bssidLabel = nullptr;
     QPushButton* m_copyBssidBtn = nullptr;
     QLabel* m_vendorLabel = nullptr;
+    QLabel* m_routerModelLabel = nullptr;
+    QLabel* m_routerNameLabel = nullptr;
     QLabel* m_signalSummaryLabel = nullptr;
 
     QLabel* m_bandVal = nullptr;

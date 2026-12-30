@@ -146,9 +146,41 @@ class TestReplayAndExport : public QObject {
 
         // RFC 4180 CSV escaping check for SSID containing comma and quotes.
         const QString csv = snapshotToCsv((*parsed)[0]);
-        QVERIFY(csv.startsWith(QStringLiteral("SSID,BSSID,Vendor,")));
+        QVERIFY(csv.startsWith(QStringLiteral("SSID,BSSID,Vendor,Router_Model,Router_Name,")));
         QVERIFY(csv.contains(QStringLiteral("\"Lab \"\"Alpha\"\", 5G\"")));
         QVERIFY(csv.contains(QStringLiteral("<Hidden>")));
+    }
+
+    void routerModelFieldsRoundTripInJsonAndCsv() {
+        ScanSnapshot snap;
+        snap.timestampMs = 40000;
+        snap.interfaceName = QStringLiteral("wlan0");
+        snap.backendName = QStringLiteral("Test");
+
+        AccessPoint ap;
+        ap.bssid = QStringLiteral("E8:0A:B9:11:22:33");
+        ap.ssid = QStringLiteral("LittleMarco");
+        ap.frequencyMHz = 5180;
+        ap.band = WifiBand::Band5GHz;
+        ap.channel = 36;
+        ap.routerModel = QStringLiteral("MR62X");
+        ap.routerName = QStringLiteral("AX1500 Wi-Fi 6 Router");
+        ap.wpsManufacturer = QStringLiteral("MERCUSYS");
+        ap.wpsModelNumber = QStringLiteral("1.0");
+        snap.accessPoints.push_back(ap);
+
+        const QJsonObject json = snapshotToJson(snap);
+        auto parsed = snapshotFromJson(json, &OuiDatabase::instance());
+        QVERIFY(parsed.has_value());
+        QCOMPARE(parsed->accessPoints.size(), static_cast<std::size_t>(1));
+        const AccessPoint& out = parsed->accessPoints.front();
+        QCOMPARE(out.routerModel, QStringLiteral("MR62X"));
+        QCOMPARE(out.routerName, QStringLiteral("AX1500 Wi-Fi 6 Router"));
+        QCOMPARE(out.wpsManufacturer, QStringLiteral("MERCUSYS"));
+        QCOMPARE(out.wpsModelNumber, QStringLiteral("1.0"));
+
+        const QString csv = snapshotToCsv(*parsed);
+        QVERIFY(csv.contains(QStringLiteral("MR62X,AX1500 Wi-Fi 6 Router")));
     }
 };
 

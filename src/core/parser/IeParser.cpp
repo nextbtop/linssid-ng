@@ -20,6 +20,66 @@ inline std::uint16_t readLe16(const QByteArray& bytes, qsizetype offset) noexcep
         (static_cast<std::uint16_t>(byteAt(bytes, offset + 1)) << 8U));
 }
 
+inline std::uint16_t readBe16(const QByteArray& bytes, qsizetype offset) noexcept {
+    return static_cast<std::uint16_t>((static_cast<unsigned>(byteAt(bytes, offset)) << 8U) |
+                                      static_cast<unsigned>(byteAt(bytes, offset + 1)));
+}
+
+QString decodeSanitizedText(const QByteArray& raw) {
+    qsizetype end = raw.size();
+    while (end > 0 && raw[end - 1] == '\0') {
+        --end;
+    }
+    const QString decoded = QString::fromUtf8(raw.constData(), end);
+    QString cleaned;
+    cleaned.reserve(decoded.size());
+    for (QChar ch : decoded) {
+        if (ch.category() != QChar::Other_Control) {
+            cleaned.append(ch);
+        }
+    }
+    return cleaned.trimmed();
+}
+
+void parseWpsIe(AccessPoint& ap, const QByteArray& wpsPayload) {
+    qsizetype off = 0;
+    while (off + 4 <= wpsPayload.size()) {
+        const std::uint16_t attrType = readBe16(wpsPayload, off);
+        const auto attrLen = static_cast<qsizetype>(readBe16(wpsPayload, off + 2));
+        off += 4;
+        if (off + attrLen > wpsPayload.size()) {
+            break;
+        }
+        const QByteArray val = wpsPayload.mid(off, attrLen);
+        off += attrLen;
+
+        switch (attrType) {
+        case 0x1021U: // Manufacturer
+            if (ap.wpsManufacturer.isEmpty()) {
+                ap.wpsManufacturer = decodeSanitizedText(val);
+            }
+            break;
+        case 0x1023U: // Model Name
+            if (ap.routerModel.isEmpty()) {
+                ap.routerModel = decodeSanitizedText(val);
+            }
+            break;
+        case 0x1024U: // Model Number
+            if (ap.wpsModelNumber.isEmpty()) {
+                ap.wpsModelNumber = decodeSanitizedText(val);
+            }
+            break;
+        case 0x1011U: // Device Name
+            if (ap.routerName.isEmpty()) {
+                ap.routerName = decodeSanitizedText(val);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+}
+
 inline std::uint32_t readLe24(const QByteArray& bytes, qsizetype offset) noexcept {
     return static_cast<std::uint32_t>(byteAt(bytes, offset)) |
            (static_cast<std::uint32_t>(byteAt(bytes, offset + 1)) << 8U) |
@@ -609,6 +669,14 @@ AccessPoint parseBss(const RawBssInput& input, const OuiDatabase* ouiDb) {
                 }
             }
             break;
+        case 133U: // Cisco CCX1 (Aironet) AP Name
+            if (payload.size() >= 26 && ap.routerName.isEmpty()) {
+                const QString ciscoName = decodeSanitizedText(payload.mid(10, 16));
+                if (!ciscoName.isEmpty()) {
+                    ap.routerName = ciscoName;
+                }
+            }
+            break;
         case 191U: // VHT Capabilities
             if (payload.size() >= 12) {
                 hasVht = true;
@@ -667,6 +735,7 @@ AccessPoint parseBss(const RawBssInput& input, const OuiDatabase* ouiDb) {
                     parseRsnOrWpaBody(ap.security, payload.mid(4), false);
                 } else if (o0 == 0x00U && o1 == 0x50U && o2 == 0xF2U && type == 0x04U) {
                     ap.security.hasWps = true;
+                    parseWpsIe(ap, payload.mid(4));
                 } else if (o0 == 0x50U && o1 == 0x6FU && o2 == 0x9AU && type == 0x1CU) {
                     ap.security.hasOweTransition = true;
                 }
@@ -675,6 +744,10 @@ AccessPoint parseBss(const RawBssInput& input, const OuiDatabase* ouiDb) {
         default:
             break;
         }
+    }
+
+    if (ap.routerModel.isEmpty() && !ap.wpsModelNumber.isEmpty()) {
+        ap.routerModel = ap.wpsModelNumber;
     }
 
     if (hasRsn && !ap.security.hasWpa2 && !ap.security.hasWpa3 && !ap.security.hasOwe) {
@@ -788,6 +861,8 @@ QString ieElementName(std::uint8_t id, std::optional<std::uint8_t> extId) {
         return QStringLiteral("RM Enabled Capabilities");
     case 127U:
         return QStringLiteral("Extended Capabilities");
+    case 133U:
+        return QStringLiteral("Cisco CCX1 (AP Name)");
     case 191U:
         return QStringLiteral("VHT Capabilities");
     case 192U:

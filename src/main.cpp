@@ -132,7 +132,11 @@ int runScanOnce(const QString& requestedInterface) {
         out << ap.bssid << "  " << QString::number(ap.signalDbm, 'f', 1) << " dBm  "
             << linssid_ng::bandToString(ap.band) << "  ch " << ap.formattedChannel() << "  "
             << linssid_ng::wifiStandardToString(ap.standard) << "  " << ap.security.summary()
-            << "  " << ap.displaySsid() << '\n';
+            << "  " << ap.displaySsid();
+        if (!ap.routerModel.isEmpty()) {
+            out << "  [" << ap.routerModel << ']';
+        }
+        out << '\n';
     }
     return 0;
 }

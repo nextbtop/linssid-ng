@@ -21,7 +21,7 @@ FilterBar::FilterBar(bool persistSettings, QWidget* parent)
 
     m_searchEdit = new QLineEdit(this);
     m_searchEdit->setClearButtonEnabled(true);
-    m_searchEdit->setPlaceholderText(tr("Filter SSID, BSSID, vendor, security..."));
+    m_searchEdit->setPlaceholderText(tr("Filter SSID, BSSID, vendor, model, security..."));
     m_searchEdit->setMinimumWidth(190);
     layout->addWidget(m_searchEdit, 1);
 

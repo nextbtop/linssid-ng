@@ -37,6 +37,10 @@ QString columnTitle(ApColumn col) {
         return QStringLiteral("BSSID");
     case ApColumn::Vendor:
         return QStringLiteral("Vendor");
+    case ApColumn::RouterModel:
+        return QStringLiteral("Router Model");
+    case ApColumn::RouterName:
+        return QStringLiteral("Router Name");
     case ApColumn::Signal:
         return QStringLiteral("Signal");
     case ApColumn::Band:
@@ -393,6 +397,24 @@ QVariant ApTableModel::data(const QModelIndex& index, int role) const {
         if (col == ApColumn::Vendor && ap.vendor.isEmpty() && ap.locallyAdministeredMac) {
             return tr("Locally administered / randomized MAC address");
         }
+        if (col == ApColumn::RouterModel &&
+            (!ap.routerModel.isEmpty() || !ap.wpsModelNumber.isEmpty() ||
+             !ap.routerName.isEmpty() || !ap.wpsManufacturer.isEmpty())) {
+            QStringList lines;
+            if (!ap.routerModel.isEmpty()) {
+                lines.append(tr("Model: %1").arg(ap.routerModel));
+            }
+            if (!ap.wpsModelNumber.isEmpty() && ap.wpsModelNumber != ap.routerModel) {
+                lines.append(tr("Model Number: %1").arg(ap.wpsModelNumber));
+            }
+            if (!ap.routerName.isEmpty()) {
+                lines.append(tr("Router Name: %1").arg(ap.routerName));
+            }
+            if (!ap.wpsManufacturer.isEmpty()) {
+                lines.append(tr("Manufacturer: %1").arg(ap.wpsManufacturer));
+            }
+            return lines.join(u'\n');
+        }
         if (tracked.stale) {
             return tr("Stale — missed %1 scan(s)").arg(tracked.missedScans);
         }
@@ -413,6 +435,10 @@ QVariant ApTableModel::data(const QModelIndex& index, int role) const {
                 return tr("Private / Randomized");
             }
             return QStringLiteral("-");
+        case ApColumn::RouterModel:
+            return ap.routerModel.isEmpty() ? QStringLiteral("-") : ap.routerModel;
+        case ApColumn::RouterName:
+            return ap.routerName.isEmpty() ? QStringLiteral("-") : ap.routerName;
         case ApColumn::Signal:
             return QStringLiteral("%1 dBm").arg(QString::number(ap.signalDbm, 'f', 1));
         case ApColumn::Band:
@@ -457,6 +483,10 @@ QVariant ApTableModel::data(const QModelIndex& index, int role) const {
             return ap.bssid;
         case ApColumn::Vendor:
             return ap.vendor.toLower();
+        case ApColumn::RouterModel:
+            return ap.routerModel.toLower();
+        case ApColumn::RouterName:
+            return ap.routerName.toLower();
         case ApColumn::Signal:
             return ap.signalDbm;
         case ApColumn::Band:

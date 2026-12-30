@@ -29,6 +29,23 @@ void appendLe16(QByteArray& buf, std::uint16_t value) {
     buf.append(static_cast<char>((value >> 8U) & 0xFFU));
 }
 
+void appendBe16(QByteArray& buf, std::uint16_t value) {
+    buf.append(static_cast<char>((value >> 8U) & 0xFFU));
+    buf.append(static_cast<char>(value & 0xFFU));
+}
+
+void appendWpsTlv(QByteArray& buf, std::uint16_t type, const QByteArray& value) {
+    appendBe16(buf, type);
+    appendBe16(buf, static_cast<std::uint16_t>(value.size()));
+    buf.append(value);
+}
+
+QByteArray makeWpsVendorIe(const QByteArray& tlvs) {
+    QByteArray payload = QByteArray::fromHex("0050f204");
+    payload.append(tlvs);
+    return makeIe(221U, payload);
+}
+
 QByteArray makeRsn(std::uint8_t group, const QList<std::uint8_t>& pairwise,
                    const QList<std::uint8_t>& akms, std::uint16_t caps) {
     const QByteArray oui = QByteArray::fromHex("000fac");
@@ -295,8 +312,57 @@ class TestIeParser : public QObject {
         QCOMPARE(parseBss(owe).security.summary(), QStringLiteral("OWE"));
 
         QCOMPARE(ieElementName(48U), QStringLiteral("RSN"));
+        QCOMPARE(ieElementName(133U), QStringLiteral("Cisco CCX1 (AP Name)"));
         QCOMPARE(ieElementName(255U, 106U), QStringLiteral("EHT Operation"));
         QCOMPARE(ieElementName(255U, 36U), QStringLiteral("HE Operation"));
+    }
+
+    void wpsRouterModelNameAndCiscoCcx() {
+        QByteArray tlvs;
+        appendWpsTlv(tlvs, 0x1021U, "MERCUSYS");
+        appendWpsTlv(tlvs, 0x1023U, "MR62X\0");
+        appendWpsTlv(tlvs, 0x1024U, "1.0");
+        appendWpsTlv(tlvs, 0x1011U, "AX1500 Wi-Fi 6 Router");
+
+        RawBssInput wpsInput;
+        wpsInput.bssid = QStringLiteral("00:11:22:33:44:77");
+        wpsInput.frequencyMHz = 5180;
+        wpsInput.rawIes = makeIe(0U, "LittleMarco") + makeWpsVendorIe(tlvs);
+        const AccessPoint wpsAp = parseBss(wpsInput);
+        QVERIFY(wpsAp.security.hasWps);
+        QCOMPARE(wpsAp.wpsManufacturer, QStringLiteral("MERCUSYS"));
+        QCOMPARE(wpsAp.routerModel, QStringLiteral("MR62X"));
+        QCOMPARE(wpsAp.wpsModelNumber, QStringLiteral("1.0"));
+        QCOMPARE(wpsAp.routerName, QStringLiteral("AX1500 Wi-Fi 6 Router"));
+
+        // Fallback to WPS Model Number (0x1024) when Model Name (0x1023) is omitted.
+        QByteArray numOnlyTlvs;
+        appendWpsTlv(numOnlyTlvs, 0x1024U, "DAP-1665");
+        RawBssInput fallbackInput;
+        fallbackInput.frequencyMHz = 2462;
+        fallbackInput.rawIes = makeIe(0U, "DLINKAP") + makeWpsVendorIe(numOnlyTlvs);
+        const AccessPoint fallbackAp = parseBss(fallbackInput);
+        QCOMPARE(fallbackAp.routerModel, QStringLiteral("DAP-1665"));
+        QCOMPARE(fallbackAp.wpsModelNumber, QStringLiteral("DAP-1665"));
+
+        // Cisco CCX1 IE (133): AP Name sits at bytes 10..25.
+        QByteArray ccxPayload(26, '\0');
+        const QByteArray apName("HQ-3F-EAST");
+        ccxPayload.replace(10, apName.size(), apName);
+        RawBssInput ccxInput;
+        ccxInput.frequencyMHz = 5220;
+        ccxInput.rawIes = makeIe(0U, "Corp") + makeIe(133U, ccxPayload);
+        const AccessPoint ccxAp = parseBss(ccxInput);
+        QCOMPARE(ccxAp.routerName, QStringLiteral("HQ-3F-EAST"));
+
+        // Truncated/malformed WPS IE must not crash and leaves fields empty.
+        RawBssInput badWps;
+        badWps.frequencyMHz = 2412;
+        badWps.rawIes = makeWpsVendorIe(QByteArray::fromHex("102300104142"));
+        const AccessPoint badAp = parseBss(badWps);
+        QVERIFY(badAp.security.hasWps);
+        QVERIFY(badAp.routerModel.isEmpty());
+        QVERIFY(badAp.routerName.isEmpty());
     }
 };
 

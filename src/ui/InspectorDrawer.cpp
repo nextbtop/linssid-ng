@@ -133,6 +133,14 @@ InspectorDrawer::InspectorDrawer(QWidget* parent) : QWidget(parent) {
     m_vendorLabel = makeValueLabel(idGroup);
     idLayout->addWidget(m_vendorLabel);
 
+    m_routerModelLabel = makeValueLabel(idGroup);
+    m_routerModelLabel->setVisible(false);
+    idLayout->addWidget(m_routerModelLabel);
+
+    m_routerNameLabel = makeValueLabel(idGroup);
+    m_routerNameLabel->setVisible(false);
+    idLayout->addWidget(m_routerNameLabel);
+
     m_signalSummaryLabel = makeValueLabel(idGroup);
     idLayout->addWidget(m_signalSummaryLabel);
     contentLayout->addWidget(idGroup);
@@ -248,6 +256,30 @@ void InspectorDrawer::setAccessPoint(const TrackedAccessPoint& tracked) {
         m_vendorLabel->setText(tr("Private / Locally Administered MAC"));
     } else {
         m_vendorLabel->setText(tr("Unknown vendor"));
+    }
+
+    if (!ap.routerModel.isEmpty()) {
+        QString modelText = tr("Model: %1").arg(ap.routerModel);
+        if (!ap.wpsModelNumber.isEmpty() && ap.wpsModelNumber != ap.routerModel) {
+            modelText.append(QStringLiteral(" (%1)").arg(ap.wpsModelNumber));
+        }
+        if (!ap.wpsManufacturer.isEmpty() &&
+            !ap.vendor.contains(ap.wpsManufacturer, Qt::CaseInsensitive)) {
+            modelText.append(QStringLiteral(" · %1").arg(ap.wpsManufacturer));
+        }
+        m_routerModelLabel->setText(modelText);
+        m_routerModelLabel->setVisible(true);
+    } else {
+        m_routerModelLabel->clear();
+        m_routerModelLabel->setVisible(false);
+    }
+
+    if (!ap.routerName.isEmpty()) {
+        m_routerNameLabel->setText(tr("Router Name: %1").arg(ap.routerName));
+        m_routerNameLabel->setVisible(true);
+    } else {
+        m_routerNameLabel->clear();
+        m_routerNameLabel->setVisible(false);
     }
 
     m_signalSummaryLabel->setText(tr("Signal: %1 dBm  (min %2 / max %3 dBm)")
@@ -371,6 +403,14 @@ QLabel* InspectorDrawer::ssidLabel() const noexcept {
 
 QLabel* InspectorDrawer::bssidLabel() const noexcept {
     return m_bssidLabel;
+}
+
+QLabel* InspectorDrawer::routerModelLabel() const noexcept {
+    return m_routerModelLabel;
+}
+
+QLabel* InspectorDrawer::routerNameLabel() const noexcept {
+    return m_routerNameLabel;
 }
 
 QTreeWidget* InspectorDrawer::rawIeTree() const noexcept {

@@ -55,6 +55,10 @@ struct AccessPoint {
     QString ssid;
     bool isHidden = false;
     QString vendor;
+    QString routerModel;
+    QString routerName;
+    QString wpsManufacturer;
+    QString wpsModelNumber;
     bool locallyAdministeredMac = false;
     QString countryCode;
     bool connected = false;

@@ -47,6 +47,8 @@ enum class ApColumn : int {
     Ssid,
     Bssid,
     Vendor,
+    RouterModel,
+    RouterName,
     Signal,
     Band,
     Channel,

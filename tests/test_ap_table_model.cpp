@@ -150,6 +150,52 @@ class TestApTableModel : public QObject {
         proxy.setCriteria(c);
         QCOMPARE(proxy.rowCount(), 1);
     }
+
+    void routerModelAndNameColumnsAndSearchWork() {
+        ApTableModel model;
+        ScanSnapshot snap;
+        snap.timestampMs = 30000;
+
+        AccessPoint withModel = makeAp(1, WifiBand::Band5GHz, 36, -50.0, true, false, false);
+        withModel.routerModel = QStringLiteral("MR62X");
+        withModel.routerName = QStringLiteral("AX1500 Wi-Fi 6 Router");
+        withModel.wpsManufacturer = QStringLiteral("MERCUSYS");
+        withModel.wpsModelNumber = QStringLiteral("1.0");
+        snap.accessPoints.push_back(withModel);
+
+        AccessPoint withoutModel = makeAp(2, WifiBand::Band24GHz, 6, -60.0, false, false, false);
+        snap.accessPoints.push_back(withoutModel);
+
+        model.ingestSnapshot(snap);
+
+        QCOMPARE(model.data(model.index(0, static_cast<int>(ApColumn::RouterModel))).toString(),
+                 QStringLiteral("MR62X"));
+        QCOMPARE(model.data(model.index(0, static_cast<int>(ApColumn::RouterName))).toString(),
+                 QStringLiteral("AX1500 Wi-Fi 6 Router"));
+        QCOMPARE(model.data(model.index(1, static_cast<int>(ApColumn::RouterModel))).toString(),
+                 QStringLiteral("-"));
+        QCOMPARE(model.data(model.index(1, static_cast<int>(ApColumn::RouterName))).toString(),
+                 QStringLiteral("-"));
+
+        const QString tip =
+            model.data(model.index(0, static_cast<int>(ApColumn::RouterModel)), Qt::ToolTipRole)
+                .toString();
+        QVERIFY(tip.contains(QStringLiteral("MR62X")));
+        QVERIFY(tip.contains(QStringLiteral("MERCUSYS")));
+
+        ApFilterProxyModel proxy;
+        proxy.setSourceModel(&model);
+
+        FilterCriteria byModel;
+        byModel.searchText = QStringLiteral("mr62x");
+        proxy.setCriteria(byModel);
+        QCOMPARE(proxy.rowCount(), 1);
+
+        FilterCriteria byName;
+        byName.searchText = QStringLiteral("AX1500");
+        proxy.setCriteria(byName);
+        QCOMPARE(proxy.rowCount(), 1);
+    }
 };
 
 QTEST_MAIN(TestApTableModel)

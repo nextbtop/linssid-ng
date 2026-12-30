@@ -568,8 +568,12 @@ void ChannelGraphWidget::drawHudTooltip(QPainter& painter, const QRectF& plot,
     lines.append(
         QStringLiteral("Ch %1  ·  %2  ·  %3")
             .arg(ap.formattedChannel(), wifiStandardToString(ap.standard), ap.security.summary()));
-    if (!ap.vendor.isEmpty()) {
+    if (!ap.vendor.isEmpty() && !ap.routerModel.isEmpty()) {
+        lines.append(QStringLiteral("%1  ·  %2").arg(ap.vendor, ap.routerModel));
+    } else if (!ap.vendor.isEmpty()) {
         lines.append(ap.vendor);
+    } else if (!ap.routerModel.isEmpty()) {
+        lines.append(tr("Model: %1").arg(ap.routerModel));
     }
     if (ap.bssLoad.present) {
         lines.append(tr("Load: %1%  ·  Stations: %2")

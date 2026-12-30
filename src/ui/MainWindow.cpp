@@ -58,7 +58,8 @@ namespace {
 inline constexpr std::size_t kMaxRecordedSnapshots = 300U;
 
 bool isColumnHiddenByDefault(ApColumn col) noexcept {
-    return col == ApColumn::Frequency || col == ApColumn::Country || col == ApColumn::FirstSeen;
+    return col == ApColumn::RouterName || col == ApColumn::Frequency || col == ApColumn::Country ||
+           col == ApColumn::FirstSeen;
 }
 
 bool writeBytesAtomically(const QString& path, const QByteArray& bytes, QString* errorOut) {
@@ -1016,6 +1017,8 @@ void MainWindow::resetDefaultColumns() {
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Ssid), 190);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Bssid), 145);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Vendor), 195);
+    m_apTableView->setColumnWidth(static_cast<int>(ApColumn::RouterModel), 140);
+    m_apTableView->setColumnWidth(static_cast<int>(ApColumn::RouterName), 155);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Signal), 96);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Band), 72);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Channel), 120);
@@ -1179,9 +1182,10 @@ void MainWindow::loadSettings() {
     if (!mainState.isEmpty()) {
         m_mainSplitter->restoreState(mainState);
     }
+    const int headerColCount = settings.value(QStringLiteral("table/headerColumnCount"), 0).toInt();
     const QByteArray headerState =
         settings.value(QStringLiteral("table/headerState")).toByteArray();
-    if (!headerState.isEmpty()) {
+    if (!headerState.isEmpty() && headerColCount == static_cast<int>(ApColumn::Count)) {
         m_apTableView->horizontalHeader()->restoreState(headerState);
     }
 
@@ -1215,6 +1219,7 @@ void MainWindow::saveSettings() const {
     settings.setValue(QStringLiteral("window/geometry"), saveGeometry());
     settings.setValue(QStringLiteral("window/outerSplitter"), m_outerSplitter->saveState());
     settings.setValue(QStringLiteral("window/mainSplitter"), m_mainSplitter->saveState());
+    settings.setValue(QStringLiteral("table/headerColumnCount"), static_cast<int>(ApColumn::Count));
     settings.setValue(QStringLiteral("table/headerState"),
                       m_apTableView->horizontalHeader()->saveState());
     settings.setValue(QStringLiteral("scanner/mode"), m_modeCombo->currentData().toInt());

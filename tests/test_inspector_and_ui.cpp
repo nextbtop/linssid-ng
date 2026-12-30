@@ -79,6 +79,33 @@ class TestInspectorAndUi : public QObject {
         QVERIFY(foundEscapedRadioGroup);
         QVERIFY(!foundUnescapedRadioGroup);
 
+        // Router Model is visible by default; Router Name is hidden by default.
+        QVERIFY(!window.apTableView()->isColumnHidden(static_cast<int>(ApColumn::RouterModel)));
+        QVERIFY(window.apTableView()->isColumnHidden(static_cast<int>(ApColumn::RouterName)));
+
+        // Non-WPS fixture AP hides Router Model / Router Name labels in Inspector.
+        QVERIFY(inspector->routerModelLabel()->isHidden());
+        QVERIFY(inspector->routerNameLabel()->isHidden());
+
+        // Populated router metadata displays both labels in Inspector.
+        TrackedAccessPoint withModel;
+        withModel.ap.bssid = QStringLiteral("AA:BB:CC:DD:EE:FF");
+        withModel.ap.ssid = QStringLiteral("LittleMarco");
+        withModel.ap.vendor = QStringLiteral("MERCUSYS TECHNOLOGIES CO., LTD.");
+        withModel.ap.routerModel = QStringLiteral("MR62X");
+        withModel.ap.routerName = QStringLiteral("AX1500 Wi-Fi 6 Router");
+        withModel.ap.wpsManufacturer = QStringLiteral("MERCUSYS");
+        withModel.ap.wpsModelNumber = QStringLiteral("1.0");
+        withModel.ap.band = WifiBand::Band5GHz;
+        withModel.ap.channel = 36;
+        withModel.ap.frequencyMHz = 5180;
+        inspector->setAccessPoint(withModel);
+        QVERIFY(!inspector->routerModelLabel()->isHidden());
+        QVERIFY(!inspector->routerNameLabel()->isHidden());
+        QCOMPARE(inspector->routerModelLabel()->text(), QStringLiteral("Model: MR62X (1.0)"));
+        QCOMPARE(inspector->routerNameLabel()->text(),
+                 QStringLiteral("Router Name: AX1500 Wi-Fi 6 Router"));
+
         // Column toggle hides/shows column cleanly.
         window.apTableView()->setColumnHidden(static_cast<int>(ApColumn::Vendor), true);
         QVERIFY(window.apTableView()->isColumnHidden(static_cast<int>(ApColumn::Vendor)));

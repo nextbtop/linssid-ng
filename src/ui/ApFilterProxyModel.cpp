@@ -153,6 +153,8 @@ bool ApFilterProxyModel::filterAcceptsRow(int sourceRow,
             ap.displaySsid().contains(needle, Qt::CaseInsensitive) ||
             ap.bssid.contains(needle, Qt::CaseInsensitive) ||
             ap.vendor.contains(needle, Qt::CaseInsensitive) ||
+            ap.routerModel.contains(needle, Qt::CaseInsensitive) ||
+            ap.routerName.contains(needle, Qt::CaseInsensitive) ||
             ap.security.summary().contains(needle, Qt::CaseInsensitive) ||
             wifiStandardToString(ap.standard).contains(needle, Qt::CaseInsensitive) ||
             QString::number(ap.channel) == needle;
