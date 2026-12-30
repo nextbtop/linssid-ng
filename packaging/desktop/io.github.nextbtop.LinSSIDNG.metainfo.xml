@@ -55,8 +55,8 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption>Main window in dark theme showing tri-band access points and spectrum overlap graph</caption>
-      <image>https://raw.githubusercontent.com/nextbtop/linssid-ng/main/docs/screenshots/linssid-ng-dark.png</image>
+      <caption>Main window showing tri-band access points and 5 GHz DFS spectrum overlap graph</caption>
+      <image>https://raw.githubusercontent.com/nextbtop/linssid-ng/main/docs/screenshots/linssid-ng.png</image>
     </screenshot>
   </screenshots>
 

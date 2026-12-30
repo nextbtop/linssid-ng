@@ -2,7 +2,7 @@
 
 > A modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux.
 
-![LinSSID-NG Dark Theme Screenshot](docs/screenshots/linssid-ng-dark.png)
+![LinSSID-NG Screenshot](docs/screenshots/linssid-ng.png)
 
 ## About
 
