@@ -25,6 +25,7 @@
 #include <QDateTime>
 #include <QEvent>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QHash>
 #include <QHeaderView>
 #include <QItemSelectionModel>
@@ -165,9 +166,11 @@ bool MainWindow::loadReplayFile(const QString& path, QString* errorOut) {
 
     const QString iface = m_interfaceCombo->currentText();
     m_replayBackend.triggerSingleScan(iface);
+    const QString displayName = QFileInfo(path).fileName();
     m_noticeLabel->setText(tr("Loaded replay session: %1 (%2 snapshots)")
-                               .arg(path)
+                               .arg(displayName.isEmpty() ? path : displayName)
                                .arg(m_replayBackend.snapshotCount()));
+    m_noticeLabel->setToolTip(path);
     return true;
 }
 
@@ -186,6 +189,7 @@ void MainWindow::returnToLiveMode() {
     updateBackendIndicator();
     updateSummaryCounters();
     refreshCharts();
+    m_noticeLabel->setToolTip(QString());
     m_noticeLabel->setText(tr("Switched to live scanning mode."));
 }
 
@@ -1011,7 +1015,7 @@ void MainWindow::resetDefaultColumns() {
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Plot), 58);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Ssid), 190);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Bssid), 145);
-    m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Vendor), 165);
+    m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Vendor), 195);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Signal), 96);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Band), 72);
     m_apTableView->setColumnWidth(static_cast<int>(ApColumn::Channel), 120);

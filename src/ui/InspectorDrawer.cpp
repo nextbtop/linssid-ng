@@ -138,7 +138,7 @@ InspectorDrawer::InspectorDrawer(QWidget* parent) : QWidget(parent) {
     contentLayout->addWidget(idGroup);
 
     // Radio & PHY
-    auto* radioGroup = new QGroupBox(tr("Radio & PHY"), content);
+    auto* radioGroup = new QGroupBox(tr("Radio && PHY"), content);
     auto* radioForm = new QFormLayout(radioGroup);
     m_bandVal = makeValueLabel(radioGroup);
     m_channelWidthVal = makeValueLabel(radioGroup);

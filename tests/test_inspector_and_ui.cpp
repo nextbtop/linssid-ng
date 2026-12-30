@@ -6,6 +6,7 @@
 #include "ui/MainWindow.hpp"
 
 #include <QDir>
+#include <QGroupBox>
 #include <QItemSelectionModel>
 #include <QLabel>
 #include <QTableView>
@@ -65,6 +66,18 @@ class TestInspectorAndUi : public QObject {
         QCOMPARE(inspector->channelWidthValueLabel()->text(), QStringLiteral("Ch 37 (320 MHz)"));
         QCOMPARE(inspector->stationsValueLabel()->text(), QStringLiteral("23"));
         QVERIFY(inspector->rawIeTree()->topLevelItemCount() > 0);
+
+        bool foundEscapedRadioGroup = false;
+        bool foundUnescapedRadioGroup = false;
+        for (const QGroupBox* box : inspector->findChildren<QGroupBox*>()) {
+            if (box->title() == QStringLiteral("Radio && PHY")) {
+                foundEscapedRadioGroup = true;
+            } else if (box->title() == QStringLiteral("Radio & PHY")) {
+                foundUnescapedRadioGroup = true;
+            }
+        }
+        QVERIFY(foundEscapedRadioGroup);
+        QVERIFY(!foundUnescapedRadioGroup);
 
         // Column toggle hides/shows column cleanly.
         window.apTableView()->setColumnHidden(static_cast<int>(ApColumn::Vendor), true);
