@@ -58,6 +58,10 @@
       <caption>Main window showing tri-band access points and 5 GHz DFS spectrum overlap graph</caption>
       <image>https://raw.githubusercontent.com/nextbtop/linssid-ng/main/docs/screenshots/linssid-ng.png</image>
     </screenshot>
+    <screenshot>
+      <caption>AP Inspector with decoded Wi-Fi 7 PHY, security, BSS Load, and raw 802.11 IEs</caption>
+      <image>https://raw.githubusercontent.com/nextbtop/linssid-ng/main/docs/screenshots/linssid-ng-inspector.png</image>
+    </screenshot>
   </screenshots>
 
   <content_rating type="oars-1.1" />

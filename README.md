@@ -21,6 +21,12 @@
 - **Signal-over-Time chart:** Configurable `2 / 5 / 15 min` rolling history with missed-beacon gap handling, right-gutter ESSID labels, hover crosshair, and bidirectional table/chart/Inspector click sync.
 - **Export & Diagnostics:** Atomic **CSV**, **JSON**, and rolling **Replay Session** recording (with optional OUI-preserving BSSID anonymization for bug reports), sysfs `rfkill` detection, live interface hotplug handling, and **System / Light / Dark** themes.
 
+## AP Inspector & 6 GHz Wi-Fi 7
+
+Click any access point in the table or on a spectrum graph (or press `Ctrl+I`) to open the **AP Inspector** drawer for decoded PHY capabilities, cipher/AKM security details, BSS Load utilization, and the raw 802.11 Information Element tree:
+
+![LinSSID-NG AP Inspector and 6 GHz Wi-Fi 7 Screenshot](docs/screenshots/linssid-ng-inspector.png)
+
 ## Installation
 
 ### Portable AppImage (Linux x86_64)
