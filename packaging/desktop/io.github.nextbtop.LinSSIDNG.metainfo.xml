@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.nextbtop.LinSSIDNG</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>LinSSID-NG</name>
+  <summary>Modern Qt6 Wi-Fi spectrum and channel analyzer for Linux</summary>
+
+  <description>
+    <p>
+      LinSSID-NG is a clean-slate C++20 and Qt6 graphical Wi-Fi spectrum and channel
+      analyzer for Linux, inspired by Warren Severin's original LinSSID and linssid-ex.
+      It runs entirely unprivileged on Wayland and X11, decoding raw 802.11 Information
+      Elements directly from the kernel nl80211 interface.
+    </p>
+    <ul>
+      <li>Tri-band 2.4 GHz, 5 GHz (with DFS shading), and 6 GHz (with PSC markers) spectrum graphs</li>
+      <li>Wi-Fi 4, 5, 6, 6E, and 7 (20 to 320 MHz channel widths) and WPA3/OWE security decoding</li>
+      <li>Wayland-safe hybrid scanning using NetworkManager or iwd D-Bus plus an optional Polkit helper</li>
+      <li>Searchable, sortable access point table with inline signal bars, OUI vendor lookup, and filter presets</li>
+      <li>Collapsible AP Inspector drawer with decoded PHY, security, BSS Load, and raw 802.11 IE tree</li>
+      <li>Rolling Signal-over-Time chart, CSV/JSON export, anonymized replay sessions, and System/Light/Dark themes</li>
+    </ul>
+  </description>
+
+  <developer id="io.github.nextbtop">
+    <name>nextbtop &amp; Gemini Neon</name>
+  </developer>
+
+  <launchable type="desktop-id">io.github.nextbtop.LinSSIDNG.desktop</launchable>
+  <icon type="stock">io.github.nextbtop.LinSSIDNG</icon>
+
+  <url type="homepage">https://github.com/nextbtop/linssid-ng</url>
+  <url type="bugtracker">https://github.com/nextbtop/linssid-ng/issues</url>
+  <url type="vcs-browser">https://github.com/nextbtop/linssid-ng</url>
+
+  <provides>
+    <binary>linssid-ng</binary>
+  </provides>
+
+  <categories>
+    <category>Network</category>
+    <category>Monitor</category>
+    <category>Qt</category>
+  </categories>
+
+  <keywords>
+    <keyword>wifi</keyword>
+    <keyword>wireless</keyword>
+    <keyword>spectrum</keyword>
+    <keyword>analyzer</keyword>
+    <keyword>linssid</keyword>
+    <keyword>6ghz</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.0.0" date="2026-12-30">
+      <description>
+        <p>Initial v1.0.0 release of LinSSID-NG.</p>
+        <ul>
+          <li>Complete C++20 and pure Qt6 Widgets implementation with custom HiDPI QPainter charts</li>
+          <li>Full 2.4 / 5 / 6 GHz spectrum and Signal-over-Time visualization</li>
+          <li>Unprivileged nl80211 IE decoder with NetworkManager/iwd D-Bus triggers and optional Polkit helper</li>
+          <li>Offline replay sessions, CSV/JSON export with BSSID anonymization, rfkill diagnostics, and adaptive themes</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

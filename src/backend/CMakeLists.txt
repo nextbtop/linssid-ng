@@ -1,0 +1,34 @@
+add_library(
+    linssid_ng_backend
+    STATIC
+        IScanBackend.hpp
+        ReplayBackend.hpp
+        ReplayBackend.cpp
+        Nl80211Reader.hpp
+        Nl80211Reader.cpp
+        DbusScanTrigger.hpp
+        DbusScanTrigger.cpp
+        PolkitScanTrigger.hpp
+        PolkitScanTrigger.cpp
+        WifiDiagnostics.hpp
+        WifiDiagnostics.cpp
+        HybridScanBackend.hpp
+        HybridScanBackend.cpp
+)
+
+target_compile_definitions(
+    linssid_ng_backend
+    PRIVATE
+        LINSSID_NG_HELPER_INSTALL_PATH="${CMAKE_INSTALL_FULL_LIBEXECDIR}/linssid-ng/linssid-ng-scan-helper"
+)
+
+target_link_libraries(
+    linssid_ng_backend
+    PUBLIC
+        linssid_ng_core
+        Qt6::Core
+        Qt6::DBus
+        PkgConfig::LIBNL
+    PRIVATE
+        linssid_ng_warnings
+)

@@ -1,0 +1,35 @@
+# Maintainer: nextbtop <https://github.com/nextbtop>
+pkgname=linssid-ng
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Modern Qt6 Wi-Fi 2.4/5/6 GHz spectrum and channel analyzer for Linux'
+arch=('x86_64' 'aarch64')
+url='https://github.com/nextbtop/linssid-ng'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-svg' 'libnl' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'pkgconf')
+optdepends=(
+    'networkmanager: zero-root Wi-Fi scan triggering over D-Bus'
+    'iwd: zero-root Wi-Fi scan triggering over D-Bus'
+    'polkit: fast active scanning via privileged scan helper'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+# Run `updpkgsums` after publishing the v1.0.0 release tag on GitHub.
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "${pkgname}-${pkgver}" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBEXECDIR=lib \
+        -DLINSSID_NG_BUILD_TESTS=ON
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="${pkgdir}" cmake --install build
+}

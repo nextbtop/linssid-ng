@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=LinSSID-NG
+GenericName=Wi-Fi Spectrum Analyzer
+Comment=Modern Qt6 Wi-Fi 2.4/5/6 GHz spectrum and channel analyzer
+Exec=linssid-ng
+Icon=io.github.nextbtop.LinSSIDNG
+Terminal=false
+Categories=Network;Monitor;Qt;
+Keywords=wifi;wireless;scanner;spectrum;channel;analyzer;linssid;6ghz;wifi7;
+StartupNotify=true
+StartupWMClass=linssid-ng

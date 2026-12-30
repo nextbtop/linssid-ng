@@ -1,0 +1,294 @@
+{
+  "format": "linssid-ng-session",
+  "version": 1,
+  "snapshots": [
+    {
+      "timestampMs": 1767090000000,
+      "interfaceName": "wlan0",
+      "backendName": "Replay",
+      "scanDurationMs": 420,
+      "accessPoints": [
+        {
+          "bssid": "E8:0A:B9:11:22:33",
+          "frequencyMHz": 2412,
+          "signalDbm": -58.0,
+          "capabilityInfo": 1041,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000001",
+          "seenMsAgo": 120,
+          "connected": false,
+          "rawIesHex": "0009436166652d57694669010802040b162430486c2d1aef0103ffff0000000000000000000000000000000000000000003d160100000000000000000000000000000000000000000030140100000fac040100000fac040100000fac020000"
+        },
+        {
+          "bssid": "28:6F:B9:44:55:66",
+          "frequencyMHz": 2437,
+          "signalDbm": -46.0,
+          "capabilityInfo": 1073,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000002",
+          "seenMsAgo": 85,
+          "connected": true,
+          "rawIesHex": "000b486f6d654d6573682d324701080c1218243048606c0b050c006b00002d1aef0103ffff0000000000000000000000000000000000000000003d1606050000000000000000000000000000000000000000ff16230000000000000000000000000000000000fafffaffff072400000007fcff30180100000fac040100000fac040200000fac02000fac088000"
+        },
+        {
+          "bssid": "20:F8:3B:77:88:99",
+          "frequencyMHz": 2462,
+          "signalDbm": -71.0,
+          "capabilityInfo": 1025,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000003",
+          "seenMsAgo": 310,
+          "connected": false,
+          "rawIesHex": "0000010802040b162430486c"
+        },
+        {
+          "bssid": "E8:0A:B9:AA:BB:CC",
+          "frequencyMHz": 5180,
+          "signalDbm": -52.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000001",
+          "seenMsAgo": 95,
+          "connected": false,
+          "rawIesHex": "000f4c61622022416c706861222c20354701040c18306c2d1aef0103ffffff00000000000000000000000000000000000000003d1624050000000000000000000000000000000000000000bf0c32008003eaff0000eaff0000c005012a00fcff30140100000fac040100000fac040100000fac018000"
+        },
+        {
+          "bssid": "28:6F:B9:DD:EE:FF",
+          "frequencyMHz": 5500,
+          "signalDbm": -61.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000002",
+          "seenMsAgo": 150,
+          "connected": false,
+          "rawIesHex": "000a53747564696f2d44465301040c18306c0b0505003300002d1aef0103ffff0000000000000000000000000000000000000000003d1664050000000000000000000000000000000000000000bf0c32008003faff0000faff0000c005016a72fcffff16230000000000000000000000000000000000fafffaffff072400000007fcff30140100000fac040100000fac040100000fac08c000"
+        },
+        {
+          "bssid": "E8:0A:B9:01:02:03",
+          "frequencyMHz": 6135,
+          "signalDbm": -49.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000001",
+          "seenMsAgo": 60,
+          "connected": false,
+          "rawIesHex": "0007436f72652d36450706465220010d14ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff2503272f0030140100000fac080100000fac080100000fac08c000f40120"
+        },
+        {
+          "bssid": "02:AA:BB:CC:DD:EE",
+          "frequencyMHz": 6135,
+          "signalDbm": -54.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000002",
+          "seenMsAgo": 40,
+          "connected": false,
+          "rawIesHex": "000d54726942616e642d57694669370b051700ad0000ff16230000000000000000000000000000000000aaffaaffff0c2400000207fcff2503272f00ff0d6c000000000000000000000000ff096a0100000000042f1f30140100000fac090100000fac090100000fac18c000f40120dd0b506f9a1c02aabbccddef00"
+        },
+        {
+          "bssid": "28:6F:B9:04:05:06",
+          "frequencyMHz": 6295,
+          "signalDbm": -64.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000003",
+          "seenMsAgo": 200,
+          "connected": false,
+          "rawIesHex": "000c47756573742d36472d4f5745ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff450247000030140100000fac080100000fac080100000fac12c000"
+        }
+      ]
+    },
+    {
+      "timestampMs": 1767090002000,
+      "interfaceName": "wlan0",
+      "backendName": "Replay",
+      "scanDurationMs": 390,
+      "accessPoints": [
+        {
+          "bssid": "E8:0A:B9:11:22:33",
+          "frequencyMHz": 2412,
+          "signalDbm": -60.0,
+          "capabilityInfo": 1041,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000001",
+          "seenMsAgo": 120,
+          "connected": false,
+          "rawIesHex": "0009436166652d57694669010802040b162430486c2d1aef0103ffff0000000000000000000000000000000000000000003d160100000000000000000000000000000000000000000030140100000fac040100000fac040100000fac020000"
+        },
+        {
+          "bssid": "28:6F:B9:44:55:66",
+          "frequencyMHz": 2437,
+          "signalDbm": -45.0,
+          "capabilityInfo": 1073,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000002",
+          "seenMsAgo": 85,
+          "connected": true,
+          "rawIesHex": "000b486f6d654d6573682d324701080c1218243048606c0b050c006b00002d1aef0103ffff0000000000000000000000000000000000000000003d1606050000000000000000000000000000000000000000ff16230000000000000000000000000000000000fafffaffff072400000007fcff30180100000fac040100000fac040200000fac02000fac088000"
+        },
+        {
+          "bssid": "20:F8:3B:77:88:99",
+          "frequencyMHz": 2462,
+          "signalDbm": -74.0,
+          "capabilityInfo": 1025,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000003",
+          "seenMsAgo": 310,
+          "connected": false,
+          "rawIesHex": "0000010802040b162430486c"
+        },
+        {
+          "bssid": "E8:0A:B9:AA:BB:CC",
+          "frequencyMHz": 5180,
+          "signalDbm": -50.5,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000001",
+          "seenMsAgo": 95,
+          "connected": false,
+          "rawIesHex": "000f4c61622022416c706861222c20354701040c18306c2d1aef0103ffffff00000000000000000000000000000000000000003d1624050000000000000000000000000000000000000000bf0c32008003eaff0000eaff0000c005012a00fcff30140100000fac040100000fac040100000fac018000"
+        },
+        {
+          "bssid": "28:6F:B9:DD:EE:FF",
+          "frequencyMHz": 5500,
+          "signalDbm": -62.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000002",
+          "seenMsAgo": 150,
+          "connected": false,
+          "rawIesHex": "000a53747564696f2d44465301040c18306c0b0505003300002d1aef0103ffff0000000000000000000000000000000000000000003d1664050000000000000000000000000000000000000000bf0c32008003faff0000faff0000c005016a72fcffff16230000000000000000000000000000000000fafffaffff072400000007fcff30140100000fac040100000fac040100000fac08c000"
+        },
+        {
+          "bssid": "E8:0A:B9:01:02:03",
+          "frequencyMHz": 6135,
+          "signalDbm": -47.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000001",
+          "seenMsAgo": 60,
+          "connected": false,
+          "rawIesHex": "0007436f72652d36450706465220010d14ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff2503272f0030140100000fac080100000fac080100000fac08c000f40120"
+        },
+        {
+          "bssid": "02:AA:BB:CC:DD:EE",
+          "frequencyMHz": 6135,
+          "signalDbm": -56.5,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000002",
+          "seenMsAgo": 40,
+          "connected": false,
+          "rawIesHex": "000d54726942616e642d57694669370b051700ad0000ff16230000000000000000000000000000000000aaffaaffff0c2400000207fcff2503272f00ff0d6c000000000000000000000000ff096a0100000000042f1f30140100000fac090100000fac090100000fac18c000f40120dd0b506f9a1c02aabbccddef00"
+        },
+        {
+          "bssid": "28:6F:B9:04:05:06",
+          "frequencyMHz": 6295,
+          "signalDbm": -63.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000003",
+          "seenMsAgo": 200,
+          "connected": false,
+          "rawIesHex": "000c47756573742d36472d4f5745ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff450247000030140100000fac080100000fac080100000fac12c000"
+        }
+      ]
+    },
+    {
+      "timestampMs": 1767090004000,
+      "interfaceName": "wlan0",
+      "backendName": "Replay",
+      "scanDurationMs": 405,
+      "accessPoints": [
+        {
+          "bssid": "E8:0A:B9:11:22:33",
+          "frequencyMHz": 2412,
+          "signalDbm": -57.0,
+          "capabilityInfo": 1041,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000001",
+          "seenMsAgo": 120,
+          "connected": false,
+          "rawIesHex": "0009436166652d57694669010802040b162430486c2d1aef0103ffff0000000000000000000000000000000000000000003d160100000000000000000000000000000000000000000030140100000fac040100000fac040100000fac020000"
+        },
+        {
+          "bssid": "28:6F:B9:44:55:66",
+          "frequencyMHz": 2437,
+          "signalDbm": -47.5,
+          "capabilityInfo": 1073,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000002",
+          "seenMsAgo": 85,
+          "connected": true,
+          "rawIesHex": "000b486f6d654d6573682d324701080c1218243048606c0b050c006b00002d1aef0103ffff0000000000000000000000000000000000000000003d1606050000000000000000000000000000000000000000ff16230000000000000000000000000000000000fafffaffff072400000007fcff30180100000fac040100000fac040200000fac02000fac088000"
+        },
+        {
+          "bssid": "20:F8:3B:77:88:99",
+          "frequencyMHz": 2462,
+          "signalDbm": -69.0,
+          "capabilityInfo": 1025,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "1000003",
+          "seenMsAgo": 310,
+          "connected": false,
+          "rawIesHex": "0000010802040b162430486c"
+        },
+        {
+          "bssid": "E8:0A:B9:AA:BB:CC",
+          "frequencyMHz": 5180,
+          "signalDbm": -53.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000001",
+          "seenMsAgo": 95,
+          "connected": false,
+          "rawIesHex": "000f4c61622022416c706861222c20354701040c18306c2d1aef0103ffffff00000000000000000000000000000000000000003d1624050000000000000000000000000000000000000000bf0c32008003eaff0000eaff0000c005012a00fcff30140100000fac040100000fac040100000fac018000"
+        },
+        {
+          "bssid": "28:6F:B9:DD:EE:FF",
+          "frequencyMHz": 5500,
+          "signalDbm": -58.5,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "2000002",
+          "seenMsAgo": 150,
+          "connected": false,
+          "rawIesHex": "000a53747564696f2d44465301040c18306c0b0505003300002d1aef0103ffff0000000000000000000000000000000000000000003d1664050000000000000000000000000000000000000000bf0c32008003faff0000faff0000c005016a72fcffff16230000000000000000000000000000000000fafffaffff072400000007fcff30140100000fac040100000fac040100000fac08c000"
+        },
+        {
+          "bssid": "E8:0A:B9:01:02:03",
+          "frequencyMHz": 6135,
+          "signalDbm": -50.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000001",
+          "seenMsAgo": 60,
+          "connected": false,
+          "rawIesHex": "0007436f72652d36450706465220010d14ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff2503272f0030140100000fac080100000fac080100000fac08c000f40120"
+        },
+        {
+          "bssid": "02:AA:BB:CC:DD:EE",
+          "frequencyMHz": 6135,
+          "signalDbm": -52.5,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000002",
+          "seenMsAgo": 40,
+          "connected": false,
+          "rawIesHex": "000d54726942616e642d57694669370b051700ad0000ff16230000000000000000000000000000000000aaffaaffff0c2400000207fcff2503272f00ff0d6c000000000000000000000000ff096a0100000000042f1f30140100000fac090100000fac090100000fac18c000f40120dd0b506f9a1c02aabbccddef00"
+        },
+        {
+          "bssid": "28:6F:B9:04:05:06",
+          "frequencyMHz": 6295,
+          "signalDbm": -66.0,
+          "capabilityInfo": 1297,
+          "beaconIntervalTu": 100,
+          "tsfUsec": "3000003",
+          "seenMsAgo": 200,
+          "connected": false,
+          "rawIesHex": "000c47756573742d36472d4f5745ff16230000000000000000000000000000000000fafffaffff0c2400000207fcff450247000030140100000fac080100000fac080100000fac12c000"
+        }
+      ]
+    }
+  ]
+}
