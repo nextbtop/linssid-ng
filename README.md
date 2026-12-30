@@ -8,14 +8,14 @@
 
 **LinSSID-NG** is a modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux — a spiritual successor inspired by Warren Severin's original **LinSSID** and **`chunmeng/linssid-ex`**, built from scratch without legacy Qt5, Qwt, or Boost dependencies.
 
-- **Version:** `1.0.1`
+- **Version:** `1.0.2`
 - **License:** `GPL-3.0-or-later`
 - **Repository:** https://github.com/nextbtop/linssid-ng
 
 ## Highlights
 
 - **Tri-band spectrum coverage:** Interactive `2.4 GHz`, `5 GHz` (with **DFS** zone shading), and `6 GHz` (with **PSC** markers) `QPainter` overlap graphs covering **20 / 40 / 80 / 160 / 80+80 / 320 MHz** channel widths.
-- **Direct 802.11 IE decoding:** Parses binary Information Elements directly from kernel `nl80211` scan data — **Wi-Fi 4 / 5 / 6 / 6E / 7**, **WPA3-SAE / SAE-EXT-KEY / OWE / OWE Transition / PMF / H2E**, **Country**, and **BSS Load** (station count & channel utilization).
+- **Direct 802.11 IE decoding:** Parses binary Information Elements directly from kernel `nl80211` scan data — **Wi-Fi 4 / 5 / 6 / 6E / 7**, **WPA3-SAE / SAE-EXT-KEY / OWE / OWE Transition / PMF / H2E**, **Country**, **BSS Load** (station count & channel utilization), and **Router Model / Router Name** (from **WPS** and **Cisco CCX1** IEs).
 - **Wayland-safe hybrid scanning:** The GUI never runs as root. Reads scan dumps unprivileged via `nl80211` `GET_SCAN`, triggers scans via **NetworkManager** or **`iwd`** D-Bus, and offers an optional tiny Polkit helper (`linssid-ng-scan-helper`) for rapid 1–2 s active scans or non-NM setups.
 - **Pure Qt6 Widgets UI:** Crisp HiDPI rendering, pill-style **START / STOP** toggle with tinted vector icons, filterable AP table with inline signal bars, embedded **IEEE OUI vendor database** (~40.6k entries), saved filter presets, and a collapsible **AP Inspector** drawer with a raw 802.11 IE tree.
 - **Signal-over-Time chart:** Configurable `2 / 5 / 15 min` rolling history with missed-beacon gap handling, right-gutter ESSID labels, hover crosshair, and bidirectional table/chart/Inspector click sync.
@@ -31,11 +31,11 @@ Click any access point in the table or on a spectrum graph (or press `Ctrl+I`) t
 
 ### Portable AppImage (Linux x86_64)
 
-Download `LinSSID-NG-1.0.1-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
+Download `LinSSID-NG-1.0.2-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
 
 ```bash
-chmod +x LinSSID-NG-1.0.1-x86_64.AppImage
-./LinSSID-NG-1.0.1-x86_64.AppImage
+chmod +x LinSSID-NG-1.0.2-x86_64.AppImage
+./LinSSID-NG-1.0.2-x86_64.AppImage
 ```
 
 *(Note: AppImages run completely unprivileged using `nl80211 GET_SCAN` + NetworkManager/`iwd` D-Bus; install the native package if you also want the optional Polkit fast-scan helper.)*
@@ -44,10 +44,10 @@ chmod +x LinSSID-NG-1.0.1-x86_64.AppImage
 
 #### Pre-built native package (recommended — zero compiling)
 
-Download `linssid-ng-1.0.1-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
+Download `linssid-ng-1.0.2-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
 
 ```bash
-sudo pacman -U linssid-ng-1.0.1-1-x86_64.pkg.tar.zst
+sudo pacman -U linssid-ng-1.0.2-1-x86_64.pkg.tar.zst
 ```
 
 This installs the native binary, desktop menu entry, icon, and optional **Fast Active (Polkit)** helper directly. An AUR-ready `linssid-ng-bin` recipe is also maintained in [packaging/arch-bin/PKGBUILD](packaging/arch-bin/PKGBUILD).

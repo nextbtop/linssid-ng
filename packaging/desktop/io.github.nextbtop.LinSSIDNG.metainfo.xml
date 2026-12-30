@@ -67,6 +67,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="1.0.2" date="2026-12-30">
+      <description>
+        <p>Router Model and Router Name decoding from 802.11 IEs.</p>
+        <ul>
+          <li>Decoded Router Model, Model Number, Manufacturer, and Router Name from WPS Vendor-Specific IEs (221, 00:50:F2:04) and Cisco CCX1 AP Name IEs (133)</li>
+          <li>Added default Router Model column and optional Router Name column to the AP table with QSettings column-count migration</li>
+          <li>Added Router Model and Router Name support to search filtering, AP Inspector, spectrum hover tooltips, CSV/JSON exports, and --scan-once output</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-30">
       <description>
         <p>UI polish and native Arch Linux release packaging.</p>
