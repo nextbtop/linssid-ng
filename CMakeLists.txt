@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 project(
     linssid-ng
-    VERSION 1.0.2
+    VERSION 1.0.3
     LANGUAGES CXX
     DESCRIPTION "Modern Qt6 Wi-Fi spectrum and channel analyzer for Linux"
 )

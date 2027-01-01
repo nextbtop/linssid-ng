@@ -8,7 +8,7 @@
 
 **LinSSID-NG** is a modern, clean-slate C++20 and Qt6 Wi-Fi spectrum and channel analyzer for Linux — a spiritual successor inspired by Warren Severin's original **LinSSID** and **`chunmeng/linssid-ex`**, built from scratch without legacy Qt5, Qwt, or Boost dependencies.
 
-- **Version:** `1.0.2`
+- **Version:** `1.0.3`
 - **License:** `GPL-3.0-or-later`
 - **Repository:** https://github.com/nextbtop/linssid-ng
 
@@ -31,18 +31,18 @@ Click any access point in the table or on a spectrum graph (or press `Ctrl+I`) t
 
 ### Portable AppImage (Linux x86_64)
 
-Download `LinSSID-NG-1.0.2-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
+Download `LinSSID-NG-1.0.3-x86_64.AppImage` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases), make it executable, and run it:
 
 ```bash
-chmod +x LinSSID-NG-1.0.2-x86_64.AppImage
-./LinSSID-NG-1.0.2-x86_64.AppImage
+chmod +x LinSSID-NG-1.0.3-x86_64.AppImage
+./LinSSID-NG-1.0.3-x86_64.AppImage
 ```
 
 *(Note: AppImages run completely unprivileged using `nl80211 GET_SCAN` + NetworkManager/`iwd` D-Bus; install the native package if you also want the optional Polkit fast-scan helper.)*
 
 ### Ubuntu / Linux Mint / Debian (`.deb`)
 
-Download the single universal `linssid-ng_<version>_amd64.deb` package from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases). It is built on Debian 12 (Bookworm) for broad forward compatibility across modern 64-bit (`amd64`) distributions with Qt 6.4+:
+Download the single universal `linssid-ng_1.0.3_amd64.deb` package from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases). It is built on Debian 12 (Bookworm) for broad forward compatibility across modern 64-bit (`amd64`) distributions with Qt 6.4+:
 
 - **Ubuntu 24.04 LTS, Ubuntu 26.04 LTS**, and derivatives (**Linux Mint 22.x / 23.x**, Pop!_OS 24.04+, Zorin OS, etc.)
 - **Debian 12 (Bookworm), Debian 13 (Trixie)**, and derivatives (LMDE 6/7, MX Linux 23+, etc.)
@@ -50,7 +50,7 @@ Download the single universal `linssid-ng_<version>_amd64.deb` package from [Git
 Double-click the downloaded `.deb` to open it in your Software Manager (GDebi, Discover, or GNOME Software), or install it from a terminal:
 
 ```bash
-sudo apt install ./linssid-ng_*_amd64.deb
+sudo apt install ./linssid-ng_1.0.3_amd64.deb
 ```
 
 Required Qt6 and `libnl` runtime libraries are installed automatically, along with the desktop menu icon and optional **Fast Active (Polkit)** helper.
@@ -61,10 +61,10 @@ Required Qt6 and `libnl` runtime libraries are installed automatically, along wi
 
 #### Pre-built native package (recommended — zero compiling)
 
-Download `linssid-ng-1.0.2-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
+Download `linssid-ng-1.0.3-1-x86_64.pkg.tar.zst` from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases) and install it with `pacman`:
 
 ```bash
-sudo pacman -U linssid-ng-1.0.2-1-x86_64.pkg.tar.zst
+sudo pacman -U linssid-ng-1.0.3-1-x86_64.pkg.tar.zst
 ```
 
 This installs the native binary, desktop menu entry, icon, and optional **Fast Active (Polkit)** helper directly. An AUR-ready `linssid-ng-bin` recipe is also maintained in [packaging/arch-bin/PKGBUILD](packaging/arch-bin/PKGBUILD).

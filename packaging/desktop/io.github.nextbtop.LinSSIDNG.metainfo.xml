@@ -67,6 +67,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="1.0.3" date="2027-01-01">
+      <description>
+        <p>Native universal Debian/Ubuntu (.deb) package and CI compatibility improvements.</p>
+        <ul>
+          <li>Added pre-built universal amd64 .deb package (Ubuntu 24.04+/Linux Mint 22+ and Debian 12+) with automatic dependency resolution, desktop entry, and Polkit fast-scan helper</li>
+          <li>Verified .deb installation and GUI launch across Debian 12, Debian 13, Ubuntu 24.04, and Ubuntu 26.04 in release CI</li>
+          <li>Fixed Qt 6.8+ -Werror=conversion warnings in QTest signal-wait loops</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-30">
       <description>
         <p>Router Model and Router Name decoding from 802.11 IEs.</p>
