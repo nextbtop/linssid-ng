@@ -42,22 +42,20 @@ chmod +x LinSSID-NG-1.0.2-x86_64.AppImage
 
 ### Ubuntu / Linux Mint / Debian (`.deb`)
 
-Download the `.deb` matching your distribution from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases):
+Download the single universal `linssid-ng_<version>_amd64.deb` package from [GitHub Releases](https://github.com/nextbtop/linssid-ng/releases). It is built on Debian 12 (Bookworm) for broad forward compatibility across modern 64-bit (`amd64`) distributions with Qt 6.4+:
 
-| Package | Target distributions |
-|---|---|
-| `linssid-ng_<version>_ubuntu24.04_amd64.deb` | Ubuntu 24.04 LTS & Linux Mint 22.x |
-| `linssid-ng_<version>_ubuntu26.04_amd64.deb` | Ubuntu 26.04 LTS & Linux Mint 23.x |
-| `linssid-ng_<version>_debian12_amd64.deb` | Debian 12 (Bookworm) |
-| `linssid-ng_<version>_debian13_amd64.deb` | Debian 13 (Trixie) |
+- **Ubuntu 24.04 LTS, Ubuntu 26.04 LTS**, and derivatives (**Linux Mint 22.x / 23.x**, Pop!_OS 24.04+, Zorin OS, etc.)
+- **Debian 12 (Bookworm), Debian 13 (Trixie)**, and derivatives (LMDE 6/7, MX Linux 23+, etc.)
 
 Double-click the downloaded `.deb` to open it in your Software Manager (GDebi, Discover, or GNOME Software), or install it from a terminal:
 
 ```bash
-sudo apt install ./linssid-ng_*.deb
+sudo apt install ./linssid-ng_*_amd64.deb
 ```
 
 Required Qt6 and `libnl` runtime libraries are installed automatically, along with the desktop menu icon and optional **Fast Active (Polkit)** helper.
+
+> **Older releases:** Distributions such as **Ubuntu 22.04 LTS**, **Linux Mint 21.x**, or **Debian 11** ship Qt 6.2 or no Qt6 and cannot install this `.deb` — please use the [Portable AppImage](#portable-appimage-linux-x86_64) instead.
 
 ### Arch Linux / CachyOS
 

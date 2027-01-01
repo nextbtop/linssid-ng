@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   appimage:
     runs-on: ubuntu-24.04
@@ -55,7 +59,7 @@ jobs:
           QMAKE: /usr/lib/qt6/bin/qmake
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
             VERSION="$(sed -n 's/^[[:space:]]*VERSION[[:space:]]\+\([0-9][0-9.]*\).*/\1/p' CMakeLists.txt | head -n1)"
           fi
           VERSION="${VERSION}" bash packaging/appimage/build-appimage.sh
@@ -84,7 +88,7 @@ jobs:
           useradd -m -s /bin/bash builder
           mkdir -p /tmp/arch-build
           VERSION="${GITHUB_REF_NAME#v}"
-          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
             VERSION="$(sed -n 's/^[[:space:]]*VERSION[[:space:]]\+\([0-9][0-9.]*\).*/\1/p' CMakeLists.txt | head -n1)"
           fi
           tar --exclude='./.git' --exclude='./build' --exclude='./dist' \
@@ -107,19 +111,7 @@ jobs:
 
   deb-pkg:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - distro: ubuntu24.04
-            image: ubuntu:24.04
-          - distro: ubuntu26.04
-            image: ubuntu:26.04
-          - distro: debian12
-            image: debian:bookworm
-          - distro: debian13
-            image: debian:trixie
-    container: ${{ matrix.image }}
+    container: debian:bookworm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -128,21 +120,16 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          if apt-cache show qt6-svg-dev >/dev/null 2>&1; then
-            SVG_PKG=qt6-svg-dev
-          else
-            SVG_PKG=libqt6svg6-dev
-          fi
           apt-get install -y \
             build-essential cmake ninja-build pkg-config \
-            qt6-base-dev qt6-base-dev-tools "${SVG_PKG}" \
+            qt6-base-dev qt6-base-dev-tools libqt6svg6-dev \
             libnl-3-dev libnl-genl-3-dev \
             dpkg-dev file fonts-dejavu-core
 
       - name: Build, test, and package .deb
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
             VERSION="$(sed -n 's/^[[:space:]]*VERSION[[:space:]]\+\([0-9][0-9.]*\).*/\1/p' CMakeLists.txt | head -n1)"
           fi
           cmake -S . -B build/deb -G Ninja \
@@ -156,29 +143,70 @@ jobs:
           cpack --config build/deb/CPackConfig.cmake -G DEB -B build/deb-out -D CPACK_PACKAGE_VERSION="${VERSION}"
           mkdir -p dist
           DEB_FILE="$(ls build/deb-out/*.deb | head -n1)"
-          OUT_DEB="linssid-ng_${VERSION}_${{ matrix.distro }}_amd64.deb"
+          OUT_DEB="linssid-ng_${VERSION}_amd64.deb"
           cp "${DEB_FILE}" "dist/${OUT_DEB}"
           dpkg-deb -I "dist/${OUT_DEB}"
           dpkg-deb -c "dist/${OUT_DEB}"
 
-      - name: Verify .deb installs cleanly with apt
-        run: |
-          export DEBIAN_FRONTEND=noninteractive
-          apt-get install -y --no-install-recommends ./dist/*.deb
-          /usr/bin/linssid-ng --version
-          test -x /usr/libexec/linssid-ng/linssid-ng-scan-helper
-          test -f /usr/share/polkit-1/actions/org.linssid_ng.scan_helper.policy
-          test -f /usr/share/applications/io.github.nextbtop.LinSSIDNG.desktop
-
       - name: Upload Debian package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: linssid-ng-deb-${{ matrix.distro }}-amd64
-          path: dist/*.deb
+          name: linssid-ng-deb-amd64
+          path: dist/linssid-ng_*_amd64.deb
+
+  deb-verify:
+    runs-on: ubuntu-latest
+    needs: [deb-pkg]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: debian12
+            image: debian:bookworm
+          - distro: debian13
+            image: debian:trixie
+          - distro: ubuntu24.04
+            image: ubuntu:24.04
+          - distro: ubuntu26.04
+            image: ubuntu:26.04
+    container: ${{ matrix.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Debian package artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: linssid-ng-deb-amd64
+          path: dist
+
+      - name: Verify .deb installs and runs cleanly
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends ./dist/linssid-ng_*_amd64.deb
+          ! ldd /usr/bin/linssid-ng | grep -q 'not found'
+          ! ldd /usr/libexec/linssid-ng/linssid-ng-scan-helper | grep -q 'not found'
+          /usr/bin/linssid-ng --version
+          /usr/bin/linssid-ng --help >/dev/null
+          test -x /usr/libexec/linssid-ng/linssid-ng-scan-helper
+          test -f /usr/share/polkit-1/actions/org.linssid_ng.scan_helper.policy
+          test -f /usr/share/applications/io.github.nextbtop.LinSSIDNG.desktop
+          test -f /usr/share/metainfo/io.github.nextbtop.LinSSIDNG.metainfo.xml
+          test -f /usr/share/icons/hicolor/scalable/apps/io.github.nextbtop.LinSSIDNG.svg
+          test -f tests/fixtures/sample_triband_session.json
+          mkdir -p /tmp/xdg-runtime && chmod 700 /tmp/xdg-runtime
+          set +e
+          XDG_RUNTIME_DIR=/tmp/xdg-runtime QT_QPA_PLATFORM=offscreen timeout 3s \
+            /usr/bin/linssid-ng --replay tests/fixtures/sample_triband_session.json
+          RC=$?
+          set -e
+          echo "Offscreen GUI smoke exit code: ${RC}"
+          test "${RC}" -eq 124
 
   publish:
     runs-on: ubuntu-latest
-    needs: [appimage, arch-pkg, deb-pkg]
+    needs: [appimage, arch-pkg, deb-pkg, deb-verify]
     steps:
       - name: Download release artifacts
         uses: actions/download-artifact@v4

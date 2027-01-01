@@ -4,12 +4,22 @@
 #include "core/oui/OuiDatabase.hpp"
 
 #include <QDir>
+#include <QElapsedTimer>
 #include <QSignalSpy>
 #include <QTest>
 
 using namespace linssid_ng;
 
 namespace {
+
+bool waitForSpyCount(QSignalSpy& spy, int expected, int timeoutMs) {
+    QElapsedTimer timer;
+    timer.start();
+    while (spy.count() < expected && timer.elapsed() < timeoutMs) {
+        QTest::qWait(10);
+    }
+    return spy.count() >= expected;
+}
 
 const AccessPoint* findByBssid(const ScanSnapshot& snapshot, const QString& bssid) {
     for (const AccessPoint& ap : snapshot.accessPoints) {
@@ -117,7 +127,8 @@ class TestReplayAndExport : public QObject {
         QSignalSpy runningSpy(&backend, &IScanBackend::runningChanged);
         backend.start(QStringLiteral("replay0"), 15);
         QVERIFY(backend.isRunning());
-        QTRY_COMPARE_WITH_TIMEOUT(readySpy.count(), 3, 1000);
+        QVERIFY(waitForSpyCount(readySpy, 3, 1000));
+        QCOMPARE(readySpy.count(), 3);
         QVERIFY(!backend.isRunning());
         QCOMPARE(runningSpy.count(), 2);
     }

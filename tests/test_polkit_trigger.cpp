@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "backend/PolkitScanTrigger.hpp"
 
+#include <QElapsedTimer>
 #include <QFile>
 #include <QProcess>
 #include <QSignalSpy>
@@ -8,6 +9,19 @@
 #include <QTest>
 
 using namespace linssid_ng;
+
+namespace {
+
+bool waitForSpyCount(QSignalSpy& spy, int expected, int timeoutMs) {
+    QElapsedTimer timer;
+    timer.start();
+    while (spy.count() < expected && timer.elapsed() < timeoutMs) {
+        QTest::qWait(10);
+    }
+    return spy.count() >= expected;
+}
+
+} // namespace
 
 class TestPolkitTrigger : public QObject {
     Q_OBJECT
@@ -48,16 +62,19 @@ class TestPolkitTrigger : public QObject {
         QSignalSpy errSpy(&trigger, &PolkitScanTrigger::triggerError);
 
         trigger.requestScan(3U);
-        QTRY_COMPARE_WITH_TIMEOUT(okSpy.count(), 1, 2000);
+        QVERIFY(waitForSpyCount(okSpy, 1, 2000));
+        QCOMPARE(okSpy.count(), 1);
         QCOMPARE(readySpy.count(), 1);
         QCOMPARE(okSpy.at(0).at(0).toUInt(), 3U);
 
         trigger.requestScan(4U);
-        QTRY_COMPARE_WITH_TIMEOUT(busySpy.count(), 1, 2000);
+        QVERIFY(waitForSpyCount(busySpy, 1, 2000));
+        QCOMPARE(busySpy.count(), 1);
         QCOMPARE(busySpy.at(0).at(0).toUInt(), 4U);
 
         trigger.requestScan(99U);
-        QTRY_COMPARE_WITH_TIMEOUT(errSpy.count(), 1, 2000);
+        QVERIFY(waitForSpyCount(errSpy, 1, 2000));
+        QCOMPARE(errSpy.count(), 1);
         QVERIFY(errSpy.at(0).at(0).toString().contains(QStringLiteral("NOT_WIRELESS")));
 
         trigger.stopSession();
